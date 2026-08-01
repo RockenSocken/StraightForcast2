@@ -1,6 +1,6 @@
 var Clay = require('pebble-clay');
 var clayConfig = require('./config');
-var clay = new Clay(clayConfig);
+var clay = new Clay(clayConfig, null, { autoHandleEvents: false });
 
 var SETTINGS_KEY = 'straightForecastSettings';
 var CACHE_KEY = 'straightForecastCache';
@@ -15,6 +15,11 @@ var defaults = {
   forecastCount: 3,
   use24h: false
 };
+
+function normalizeTheme(value) {
+  var theme = parseInt(value, 10);
+  return (theme >= 0 && theme <= 4) ? theme : 0;
+}
 
 function settingIsTrue(value) {
   return value === true || value === 1 || value === '1' || value === 'true';
@@ -59,7 +64,7 @@ function sendSettings(settings) {
   Pebble.sendAppMessage({
     KEY_USE_CELSIUS: settings.useCelsius ? 1 : 0,
     KEY_DATE_DDMM: settings.dateDDMM ? 1 : 0,
-    KEY_THEME: parseInt(settings.theme, 10),
+    KEY_THEME: normalizeTheme(settings.theme),
     KEY_FORECAST_COUNT: 3,
     KEY_USE_24H: settings.use24h ? 1 : 0
   });
@@ -167,20 +172,40 @@ Pebble.addEventListener('appmessage', function(event) {
   if (event.payload.KEY_REFRESH) fetchWeather();
 });
 
-Pebble.addEventListener('webviewclosed', function(event) {
-  if (!event || !event.response) return;
 
+Pebble.addEventListener('showConfiguration', function() {
+  Pebble.openURL(clay.generateUrl());
+});
+
+Pebble.addEventListener('webviewclosed', function(event) {
+  if (!event || !event.response) {
+    return;
+  }
+
+  // Clay v1 returns keys using the numeric message-key IDs by default.
   var dict = clay.getSettings(event.response);
+
   var settings = {
-    useCelsius: settingIsTrue(dict.KEY_USE_CELSIUS),
-    dateDDMM: settingIsTrue(dict.KEY_DATE_DDMM),
+    useCelsius: settingIsTrue(dict[30]),
+    dateDDMM: settingIsTrue(dict[31]),
     showBattery: true,
-    theme: parseInt(dict.KEY_THEME, 10),
+    theme: normalizeTheme(dict[33]),
     forecastCount: 3,
-    use24h: settingIsTrue(dict.KEY_USE_24H)
+    use24h: settingIsTrue(dict[35])
   };
 
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  sendSettings(settings);
-  fetchWeather();
+
+  // Send exactly one settings message to the watch.
+  Pebble.sendAppMessage({
+    KEY_USE_CELSIUS: settings.useCelsius ? 1 : 0,
+    KEY_DATE_DDMM: settings.dateDDMM ? 1 : 0,
+    KEY_THEME: settings.theme,
+    KEY_FORECAST_COUNT: 3,
+    KEY_USE_24H: settings.use24h ? 1 : 0
+  }, function() {
+    fetchWeather();
+  }, function(error) {
+    console.log('Settings send failed: ' + JSON.stringify(error));
+  });
 });

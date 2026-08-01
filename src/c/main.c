@@ -478,6 +478,9 @@ static void load_settings(void) {
   }
 
   s_theme = persist_exists(PERSIST_THEME) ? persist_read_int(PERSIST_THEME) : THEME_OCEAN;
+  if (s_theme < THEME_OCEAN || s_theme > THEME_MONO) {
+    s_theme = THEME_OCEAN;
+  }
   s_forecast_count = persist_exists(PERSIST_FORECAST_COUNT) ? persist_read_int(PERSIST_FORECAST_COUNT) : 3;
   s_use_24h = persist_exists(PERSIST_USE_24H) ? persist_read_bool(PERSIST_USE_24H) : false;
 }
@@ -510,7 +513,18 @@ static void inbox_received_handler(DictionaryIterator *iter, void *context) {
   }
 
   tuple = dict_find(iter, KEY_THEME);
-  if (tuple) s_theme = tuple->value->int32;
+  if (tuple) {
+    int requested_theme = tuple->value->int32;
+
+    if (requested_theme >= THEME_OCEAN && requested_theme <= THEME_MONO) {
+      s_theme = requested_theme;
+      persist_write_int(PERSIST_THEME, s_theme);
+
+      if (s_canvas) {
+        layer_mark_dirty(s_canvas);
+      }
+    }
+  }
 
   tuple = dict_find(iter, KEY_FORECAST_COUNT);
   if (tuple) s_forecast_count = tuple->value->int32;

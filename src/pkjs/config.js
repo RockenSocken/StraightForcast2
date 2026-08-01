@@ -1,7 +1,7 @@
 module.exports = [
   {
     type: 'heading',
-    defaultValue: 'Straight Forecast PT2 v6.3.3'
+    defaultValue: 'Straight Forecast PT2 v6.3.9'
   },
   {
     type: 'text',
@@ -27,7 +27,8 @@ module.exports = [
         messageKey: 'KEY_DATE_DDMM',
         label: 'DD.MM date format',
         defaultValue: true
-      }]
+      }
+    ]
   },
   {
     type: 'section',
@@ -35,7 +36,7 @@ module.exports = [
       {
         type: 'select',
         messageKey: 'KEY_THEME',
-        label: 'Theme',
+        label: 'Color theme',
         defaultValue: '0',
         options: [
           { label: 'Ocean', value: '0' },
@@ -48,10 +49,6 @@ module.exports = [
     ]
   },
   {
-    type: 'text',
-    defaultValue: ''
-  },,
-  {
     type: 'section',
     items: [
       {
@@ -60,15 +57,14 @@ module.exports = [
       },
       {
         type: 'text',
-        defaultValue: 'Displays the Pebble Time 2 watch battery (not your phone).'
+        defaultValue: 'Displays the Pebble Time 2 watch battery, not the phone battery.'
       },
       {
         type: 'text',
-        defaultValue: '□ □ □ □  = 0–9%\n■ □ □ □  = 10–34%\n■ ■ □ □  = 35–59%\n■ ■ ■ □  = 60–84%\n■ ■ ■ ■  = 85–100%'
+        defaultValue: '□ □ □ □ = 0-9%\n■ □ □ □ = 10-34%\n■ ■ □ □ = 35-59%\n■ ■ ■ □ = 60-84%\n■ ■ ■ ■ = 85-100%'
       }
     ]
-  }
-,
+  },
   {
     type: 'submit',
     defaultValue: 'Save'
