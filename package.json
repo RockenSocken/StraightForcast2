@@ -1,0 +1,192 @@
+{
+    "author": "Scott Nagle",
+    "dependencies": {
+        "pebble-clay": "^1.0.4"
+    },
+    "keywords": [
+        "pebble-app"
+    ],
+    "name": "straight-forecast-pt2",
+    "pebble": {
+        "capabilities": [
+            "location",
+            "configurable"
+        ],
+        "displayName": "Straight Forecast PT2",
+        "enableMultiJS": true,
+        "messageKeys": {
+            "KEY_DATE_DDMM": 31,
+            "KEY_FORECAST_COUNT": 34,
+            "KEY_REFRESH": 40,
+            "KEY_SHOW_BATTERY": 32,
+            "KEY_TEMPERATURE_0": 0,
+            "KEY_TEMPERATURE_1": 1,
+            "KEY_TEMPERATURE_2": 2,
+            "KEY_TEMPERATURE_3": 3,
+            "KEY_TEMPERATURE_4": 4,
+            "KEY_THEME": 33,
+            "KEY_TIME_0": 20,
+            "KEY_TIME_1": 21,
+            "KEY_TIME_2": 22,
+            "KEY_TIME_3": 23,
+            "KEY_TIME_4": 24,
+            "KEY_USE_24H": 35,
+            "KEY_USE_CELSIUS": 30,
+            "KEY_WEATHER_0": 10,
+            "KEY_WEATHER_1": 11,
+            "KEY_WEATHER_2": 12,
+            "KEY_WEATHER_3": 13,
+            "KEY_WEATHER_4": 14
+        },
+        "projectType": "native",
+        "resources": {
+            "media": [
+                {
+                    "file": "images/font/clock_0.png",
+                    "name": "IMAGE_CLOCK_0",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_1.png",
+                    "name": "IMAGE_CLOCK_1",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_2.png",
+                    "name": "IMAGE_CLOCK_2",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_3.png",
+                    "name": "IMAGE_CLOCK_3",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_4.png",
+                    "name": "IMAGE_CLOCK_4",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_5.png",
+                    "name": "IMAGE_CLOCK_5",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_6.png",
+                    "name": "IMAGE_CLOCK_6",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_7.png",
+                    "name": "IMAGE_CLOCK_7",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_8.png",
+                    "name": "IMAGE_CLOCK_8",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_9.png",
+                    "name": "IMAGE_CLOCK_9",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/font/clock_colon.png",
+                    "name": "IMAGE_CLOCK_COLON",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/weather_clear.png",
+                    "name": "IMAGE_WEATHER_CLEAR",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/weather_snow.png",
+                    "name": "IMAGE_WEATHER_SNOW",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/weather_rain.png",
+                    "name": "IMAGE_WEATHER_RAIN",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/weather_cloudy.png",
+                    "name": "IMAGE_WEATHER_CLOUDY",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/weather_partly.png",
+                    "name": "IMAGE_WEATHER_PARTLY",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/weather_thunder.png",
+                    "name": "IMAGE_WEATHER_THUNDER",
+                    "targetPlatforms": [
+                        "emery"
+                    ],
+                    "type": "bitmap"
+                }
+            ]
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "emery"
+        ],
+        "uuid": "3f62c623-0e1f-4b67-baf9-b5ec59ee9b22",
+        "watchapp": {
+            "watchface": true
+        }
+    },
+    "version": "6.3.6"
+}
