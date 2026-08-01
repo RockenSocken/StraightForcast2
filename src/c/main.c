@@ -203,10 +203,24 @@ static void update_clock(void) {
 static void draw_battery(GContext *ctx, GRect bounds) {
   const int percent = s_watch_battery_percent;
   int filled = 0;
-  if (percent >= 100) filled = 4;
-  else if (percent >= 75) filled = 3;
-  else if (percent >= 50) filled = 2;
-  else if (percent >= 25) filled = 1;
+
+  // Final watch-battery thresholds:
+  // 0-9%    = 0 filled
+  // 10-34%  = 1 filled
+  // 35-59%  = 2 filled
+  // 60-84%  = 3 filled
+  // 85-100% = 4 filled
+  if (percent >= 85) {
+    filled = 4;
+  } else if (percent >= 60) {
+    filled = 3;
+  } else if (percent >= 35) {
+    filled = 2;
+  } else if (percent >= 10) {
+    filled = 1;
+  } else {
+    filled = 0;
+  }
 
   const int block_w = 10;
   const int block_h = 10;
@@ -592,4 +606,3 @@ int main(void) {
   deinit();
 }
 
-/* Battery thresholds updated: 0-9/10-34/35-59/60-84/85-100 */
